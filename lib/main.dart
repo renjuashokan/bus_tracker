@@ -45,7 +45,11 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
     final uri = Uri.parse(url);
 
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    final success = await launchUrl(uri, mode: LaunchMode.externalApplication);
+
+    if (!mounted) return; // ✅ important
+
+    if (!success) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text("Could not open browser")));
@@ -111,6 +115,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
                 context,
                 MaterialPageRoute(builder: (_) => const SettingsScreen()),
               );
+
+              if (!mounted) return; // ✅ important
 
               loadUrl();
             },
